@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tac Shooter</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:system-ui,sans-serif;color:#eee}
+canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;right:24px;bottom:20px;text-align:right;text-shadow:0 0 4px #000}
+#ammo{font-size:44px;font-weight:700}#wep,#op{font-size:14px;opacity:.85}
+#prompt{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);font-size:18px;text-shadow:0 0 4px #000}
+#mp{position:fixed;top:12px;left:50%;transform:translateX(-50%);font-weight:700;text-shadow:0 0 4px #000}
+#menu{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#0b0e12 radial-gradient(#1b2330,#0b0e12)}
+#menu .box{width:min(560px,92vw);padding:24px;background:#141a22;border:1px solid #2c3746}#menu h1{margin:0 0 12px;letter-spacing:4px;color:#e8b04a}
+#menu input,#menu select,#menu button{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px;background:#0f141a;color:#eee;border:1px solid #2c3746;font:inherit}
+#menu button{cursor:pointer;background:#2a3748}#menu button:hover{background:#3a4c64}#menu a{color:#e8b04a;cursor:pointer}
+#menu .box{max-height:94vh;overflow:auto}#menu .kb{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;align-items:center}#menu .kb button{margin:2px 0}#menu h3{font-size:14px;margin:14px 0 4px}
+#menu .teams{display:flex;gap:10px}#menu .team{flex:1;padding:8px;background:#0f141a}#menu .err{color:#ff8080}#menu label{display:block}#menu hr{border-color:#2c3746}
+#pick{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;background:rgba(8,11,15,.94)}
+.pbox{width:min(1000px,96vw);max-height:94vh;overflow:auto;padding:18px}.pbox h1{color:#e8b04a;letter-spacing:4px;margin:0}
+.tabs{display:flex;gap:8px;margin:8px 0}.tabs button{padding:8px 20px;background:#1c2530;color:#eee;border:1px solid #2c3746;cursor:pointer}.tabs .on{background:#e8b04a;color:#111}
+.cards{display:flex;flex-wrap:wrap;gap:10px}.card{width:176px;padding:10px;background:#141a22;border:1px solid #2c3746;font-size:13px}.card.sel{border-color:#e8b04a}
+.card small{display:block;opacity:.75;margin:3px 0}.card .av{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;margin-bottom:6px}
+.card button{width:100%;margin-top:6px;padding:7px;background:#2a3748;color:#eee;border:1px solid #3a4c64;cursor:pointer}.card em{display:block;margin-top:6px;color:#ff9a80}
+#feed{position:fixed;top:44px;right:14px;text-align:right;font-size:14px;text-shadow:0 0 4px #000}
+#cross{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:#fff;border-radius:50%;opacity:.8}
+#ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.7);cursor:pointer;text-align:center;line-height:1.7}
+#ov h1{margin:0 0 8px}#ov small{opacity:.75}
+</style></head><body>
+<canvas id="game"></canvas><div id="cross"></div>
+<div id="hud"><div id="op"></div><div id="wep"></div><div id="res"></div><div id="ammo"></div></div><div id="prompt"></div>
+<div id="menu"></div><div id="pick"></div><div id="feed"></div><div id="mp"></div>
+<div id="ov"><button id="tomenu" style="position:absolute;top:16px;left:16px;padding:8px 14px;cursor:pointer">☰ Main menu</button><h1>TAC SHOOTER — Stage 1</h1><div id="st">Loading…</div><small>
+(default keys — rebind in Settings) WASD move · Shift sprint · Ctrl/C crouch · Space jump/vault · Q/E lean<br>
+LMB fire · RMB aim · R reload · 1/2 weapons · F interact · G gadget · V camera feed · Space at exterior wall = rappel (attackers) · Esc pause</small></div>
+<script>
+const fail=m=>{const s=document.getElementById('st');s.style.color='#ff8080';s.innerHTML='Game failed to load: '+m+'<br>Run <b>npm install</b>, then <b>npm start</b>, and open <b>http://localhost:3000</b> (do not open index.html directly).'};
+addEventListener('error',e=>fail(e.message||'script error'));
+</script>
+<script type="module" src="/src/main.js" onerror="fail('could not load game files')"></script></body></html>
