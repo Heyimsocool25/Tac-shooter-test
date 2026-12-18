@@ -61,7 +61,7 @@ setInterval(()=>{
   }
 },100);
 setInterval(()=>{ // 15 Hz snapshots
-  for(const r of rooms.values())if(r.status==='in-match')bc(r,{t:'snap',p:list(r).filter(p=>p.st).map(p=>({id:p.id,team:p.team,alive:p.alive,...p.st}))});
+  for(const r of rooms.values())if(r.status==='in-match')bc(r,{t:'snap',p:list(r).filter(p=>p.st).map(p=>({id:p.id,team:p.team,op:p.op,alive:p.alive,...p.st}))});
 },66);
 setInterval(()=>{for(const r of rooms.values())for(const p of r.players.values())p.evN=0},1000);
 

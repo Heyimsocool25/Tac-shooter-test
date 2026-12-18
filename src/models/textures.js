@@ -1,0 +1,6 @@
+import * as THREE from 'three';
+// Small procedural textures (skipped outside a browser so unit tests still run).
+let _w,_s;
+function tex(w,h,draw){if(typeof document==='undefined')return null;const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+export const woodTex=()=>_w??=tex(128,32,(g,w,h)=>{g.fillStyle='#8b6a3e';g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.strokeStyle=`rgba(60,35,15,${.1+Math.random()*.25})`;g.beginPath();const y=Math.random()*h;g.moveTo(0,y);g.bezierCurveTo(w*.3,y+Math.random()*4-2,w*.6,y+Math.random()*4-2,w,y);g.stroke()}g.fillStyle='#2b2b2b';for(const x of[10,w-10]){g.beginPath();g.arc(x,h/2,2.4,0,7);g.fill()}});
+export const steelTex=()=>_s??=tex(128,128,(g,w,h)=>{g.fillStyle='#7d8590';g.fillRect(0,0,w,h);g.strokeStyle='#4a5059';g.lineWidth=3;g.strokeRect(4,4,w-8,h-8);g.beginPath();g.moveTo(4,4);g.lineTo(w-4,h-4);g.moveTo(w-4,4);g.lineTo(4,h-4);g.stroke();g.fillStyle='#2b2f35';for(const[x,y]of[[12,12],[w-12,12],[12,h-12],[w-12,h-12]]){g.beginPath();g.arc(x,y,4,0,7);g.fill()}for(let y=0;y<h;y+=12){g.fillStyle=(y/12)%2?'#d9a62b':'#222';g.fillRect(0,y,6,12)}});
