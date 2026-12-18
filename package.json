@@ -1,0 +1,1 @@
+{"name":"tac-shooter","version":"0.1.0","type":"module","scripts":{"start":"node server/server.js","test":"node tests/logic.test.mjs && node tests/input.test.mjs && node tests/connect.test.mjs && node tests/walls.test.mjs && node tests/models.test.mjs && node tests/net.test.mjs"},"dependencies":{"three":"^0.160.0"}}
